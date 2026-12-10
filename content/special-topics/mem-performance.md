@@ -146,7 +146,7 @@ Any module in this list will be executed on the CPU instead of OpenCL.
 
 ## id-specific OpenCL configuration
 
-Another device-specific configuration key is also provided, which takes into account both the device name **and** the device id (in case you have two identical devices). In this case, the usual key name `cldevice_version_canonicalname` is followed by `_idX` with X being the device id. For example, if the above example device was referred to as device 0, the configuration setting would (by default) be `cldevice_v7_rusticlamdradeon8060sgraphics_id0=headroom: 600`.
+Another device-specific configuration key is also provided, which takes into account both the device name **and** the device id (in case you have two identical devices). In this case, the usual key name `cldevice_version_canonicalname` is followed by `_idX` with X being the position of the device in the list reported by the OpenCL drivers. This position can differ from darktable's own device number (see [multiple devices](./opencl/multiple-devices.md)), but unlike that number it does not change when darktable reorders its devices. For example, if the above example device was the first device listed by its driver, the configuration setting would (by default) be `cldevice_v7_rusticlamdradeon8060sgraphics_id0=headroom: 600`.
 
 This configuration key currently only has a single parameter defined:
 

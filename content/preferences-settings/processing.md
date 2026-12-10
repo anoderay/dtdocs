@@ -119,6 +119,8 @@ OpenCL drivers
 
 : Toggle-switches are offered for most available drivers, though on more exotic hardware like ARM boards you will have to enable the "other platforms" fallback option. Select the drivers you want to use from the list. If you suspect that a driver is malfunctioning you can explicitly disable it here.
 
+: _PoCL_ (portable computing language) runs OpenCL on the CPU. It is usually slower than darktable's own CPU code and is mostly useful for testing, so it is disabled by default. PoCL is the only driver that darktable allows to run OpenCL on the CPU -- CPU devices offered by other drivers (such as the one provided by macOS) are not used.
+
 : See the [memory & performance tuning](../special-topics/mem-performance.md) section for more information.
 
 # OpenCL devices

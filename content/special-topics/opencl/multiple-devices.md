@@ -16,7 +16,14 @@ The configuration parameter “opencl\_device\_priority” holds a string with t
 
 Each letter represents one specific OpenCL device. There are five fields in the parameter string separated by a slash, each representing one type of pixelpipe. `a,b,c...` defines the devices that are allowed to process the center image (full) pixelpipe. Likewise devices `d,e,f...` can process the preview pixelpipe, devices `g,h,i...` the export pixelpipes, devices `j,k,l...` the thumbnail pixelpipes and finally devices `m,n,o...` preview pixelpipe for the second window. An empty field means that no OpenCL device may serve this type of pixelpipe.
 
-darktable has an internal numbering system, whereby the first available OpenCL device receives the number 0. All further devices are numbered consecutively. This number, together with the device name, is displayed when you start darktable with `darktable -d opencl`. You can specify a device either by number or by its canonical name (upper/lower case and whitespace do not matter). If you have more than one device with the same name you need to use the device numbers in order to differentiate them.
+darktable has an internal numbering system, whereby the first available OpenCL device receives the number 0. All further devices are numbered consecutively. darktable numbers GPUs with their own (dedicated) memory first, then GPUs that share their memory with the CPU (such as integrated GPUs), and then CPU devices. Within each of these groups, the devices keep the order in which the driver lists them. With the default settings, this means that a discrete GPU processes the center view and exports in preference to an integrated one. This number, together with the device name, is displayed when you start darktable with `darktable -d opencl`.
+
+---
+
+**Note:** darktable 5.8 introduced this ordering. If your “opencl\_device\_priority” setting was written for an earlier version and refers to devices by number, those numbers may now point to different devices. Check the numbers with `darktable -d opencl`, or refer to devices by name.
+
+---
+ You can specify a device either by number or by its canonical name (upper/lower case and whitespace do not matter). If you have more than one device with the same name you need to use the device numbers in order to differentiate them.
 
 A device specifier can be prefixed with an exclamation mark `!`, in which case the device is excluded from processing a given pixelpipe. You can also use an asterisk `*` as a wildcard, representing all devices not previously explicitly mentioned in that group.
 
