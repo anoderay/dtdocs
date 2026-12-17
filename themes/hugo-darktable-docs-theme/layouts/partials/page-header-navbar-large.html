@@ -4,7 +4,7 @@
          and Firefox anchored the text selection started by a mousedown on
          empty header space to it, autoscrolling the page up while the
          button was held. Inside the header it is always in view. */}}
-  <a class="dt-skip sr-only sr-only-focusable" href="#dtMain">{{ i18n "skip-to-content" | default "Skip to content" }}</a>
+  <a class="dt-skip visually-hidden-focusable" href="#dtMain">{{ i18n "skip-to-content" | default "Skip to content" }}</a>
   <div class="dt-header__inner">
     <a class="dt-brand" href="{{ relURL .Site.BaseURL }}" rel="home" title="{{ .Site.Title }}">
       {{ with resources.Get "images/darktable.svg" }}
@@ -45,7 +45,7 @@
         {{- /* announces the number of results; %d is replaced by the count */}}
         <div
           id="search-status"
-          class="sr-only"
+          class="visually-hidden"
           role="status"
           data-results="{{ i18n "search-results-count" | default "%d results" }}"
           data-no-results="{{ i18n "search-no-results" | default "No results" }}"

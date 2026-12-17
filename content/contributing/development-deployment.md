@@ -64,4 +64,4 @@ Between 4.8 and 5.6 no snapshots are available because versioning of the manual 
 
 ## Theme
 
-The theme is based on bootstrap 4 and heavily modified. The master branch is the source of truth for the theme. Changes are pushed to master first, then transferred to the deployed release-branches via `git cherry-pick -x`.
+The theme is based on Bootstrap 5 and heavily modified. The master branch is the source of truth for the theme. Changes are pushed to master first, then transferred to the deployed release-branches via `git cherry-pick -x`.

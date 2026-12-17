@@ -37,6 +37,30 @@ $font-family-sans-serif: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe 
 $font-family-monospace:  'Fira Mono', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
 
+// Links are not underlined unless a rule asks for it (the text links in the
+// content do, see body.scss)
+
+$link-decoration:        none;
+$link-hover-decoration:  underline;
+
+
+// Horizontal rules
+
+$hr-border-color:        $gray-450;
+$hr-opacity:             1;
+
+
+// Version / language switcher entries
+
+$dropdown-item-padding-x: 1.5rem;
+
+
+// Search results (a list group): white like the panel they sit in, not the
+// page background
+
+$list-group-bg:          $white;
+
+
 // Layout & dimensions
 
 $dt-header-height:  3.75rem;   // header (3.5rem) + spectrum bar (0.25rem)

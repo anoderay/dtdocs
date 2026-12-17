@@ -5,14 +5,14 @@
   <button
     class="dt-switcher__toggle dropdown-toggle"
     type="button"
-    data-toggle="dropdown"
+    data-bs-toggle="dropdown"
     aria-expanded="false"
     aria-label="{{ i18n "languages" | default "languages" }}: {{ $page.Site.Language.Label }}"
   >
     <i class="fa fa-globe" aria-hidden="true"></i>
     <span>{{ $page.Site.Language.Label }}</span>
   </button>
-  <div class="dropdown-menu dropdown-menu-right">
+  <div class="dropdown-menu dropdown-menu-end">
     <a
       class="dropdown-item"
       aria-current="true"

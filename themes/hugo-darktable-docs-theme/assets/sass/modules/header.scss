@@ -170,7 +170,7 @@
     min-width: 7rem;
 
     // the slot is empty on small screens: the form lives in the drawer then
-    @include media-breakpoint-down(sm) {
+    @include media-breakpoint-down(md) {
 	display: none;
     }
 }

@@ -154,7 +154,7 @@
 
 // Small screens: the chapters slide in from the left as a drawer.
 // The tree scrolls, the switchers stay at the bottom of the drawer.
-@include media-breakpoint-down(sm) {
+@include media-breakpoint-down(md) {
     .navigation {
 	position: fixed;
 	top: $dt-header-height;

@@ -8,7 +8,7 @@ html {
 
 // "skip to content" link, visible only while focused; positioned
 // relative to the sticky .dt-header it sits in
-.dt-skip.sr-only-focusable:focus {
+.dt-skip.visually-hidden-focusable:focus {
     position: absolute;
     z-index: 1050;
     top: 0.5rem;
@@ -168,10 +168,6 @@ h4:hover a.dt-anchor,
 .content a.dt-anchor:focus
 {
    opacity: 1;
-}
-
-hr {
-    border-top-color: $gray-450;
 }
 
 // Links that open in a new tab say so to screen readers. The hint is
