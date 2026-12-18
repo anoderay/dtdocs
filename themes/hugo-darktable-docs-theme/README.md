@@ -2,7 +2,7 @@
 
 The theme of darktable's documentation website.
 
-It needs only Hugo (0.158 or newer): no Node, no npm, no Sass. Hugo bundles the
+Needs  Hugo (0.158 or newer). Hugo bundles the
 plain CSS in `assets/css/` with `css.Build` (entry point `main.css`, design values
 in `tokens.css`) and the JavaScript in `assets/js/` with `js.Build` (entry point
 `main.js`, one module per feature).
