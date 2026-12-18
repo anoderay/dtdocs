@@ -1,28 +1,32 @@
 # hugo-darktable-docs-theme
 
-A bootstrap v4 theme for darktable's documentation.
+The theme of darktable's documentation website.
 
-This theme was designed to run using only `hugo` and `npm`. Javascript and SCSS are compiled using hugo's pipeline feature.
+It needs only Hugo (0.158 or newer): no Node, no npm, no Sass. Hugo bundles the
+plain CSS in `assets/css/` with `css.Build` (entry point `main.css`, design values
+in `tokens.css`) and the JavaScript in `assets/js/` with `js.Build` (entry point
+`main.js`, one module per feature).
 
-## Fetching assets
+## Naming
 
-To fetch the assets (versions are pinned in `assets/package-lock.json`):
+- Theme components: `dt-component`, their parts `dt-component__part`, variants
+  `dt-component--variant` (e.g. `dt-switcher`, `dt-switcher__menu`, `dt-switcher--up`).
+- States: `is-state` (`is-open`, `is-current`, `is-menu-open`). Where an ARIA attribute
+  already says it (`aria-expanded`, `aria-current`), the CSS styles that attribute.
+- Without a prefix: classes set by the content (`w50`, `icon`, `inline` from image
+  paths, `technical-info` from the details shortcode) and the helpers `visually-hidden`
+  and `visually-hidden-focusable`.
+- JavaScript finds elements by `data-` attributes only, never by these classes.
+- IDs: `dt-…` in kebab-case. Custom properties: see `tokens.css` (`--color-…`, `--z-…`, …).
 
-```
-cd assets
-npm ci --ignore-scripts
-```
+## Third-party files
 
-## Site Search
+Copied into the theme, unchanged, with their licenses:
 
-`lunr.js` in the bundle to provide search functionality. In the `/content` folder you need to add a search page:
+- `assets/icons/`: a few [Bootstrap Icons](https://icons.getbootstrap.com) (MIT), inlined by `layouts/_partials/icon.html`
+- `assets/js/vendor/lunr.js`: [lunr](https://lunrjs.com) (MIT), the site search
 
-```
----
-title: 'Search'
-layout: 'search'
-menu: 'main'
----
-```
+## Site search
 
-The important bit is `layout: 'search'`, which calls the search template.
+`js/search.js` builds a lunr index from `index.json`, which `layouts/home.json`
+generates for every language (`outputs: home: [HTML, JSON]` in the site config).

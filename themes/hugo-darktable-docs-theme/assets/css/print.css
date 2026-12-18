@@ -1,0 +1,69 @@
+/* Printing: only the content, links followed by their address, no page breaks inside blocks.
+   Not the screen layout; !important is allowed here (and only here). */
+
+@media print {
+    @page {
+        margin: 0.25in;
+    }
+
+    body {
+        background-color: var(--white);
+        color: black;
+    }
+
+    .dt-content {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .dt-nav,
+    .dt-backdrop,
+    .dt-crumbs,
+    .dt-prev-next,
+    .dt-header,
+    .dt-toc,
+    .dt-toc-inline,
+    .dt-page-meta {
+        display: none !important;
+    }
+
+    pre,
+    code {
+        padding: 0.625rem;
+        border-radius: 0.625rem;
+    }
+
+    /* the whole table, not just the part that fit on screen */
+    .dt-table {
+        overflow: visible;
+    }
+
+    a,
+    blockquote,
+    table,
+    pre {
+        break-inside: avoid;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        break-inside: avoid;
+        break-after: avoid;
+    }
+
+    img {
+        break-inside: avoid;
+        break-after: avoid;
+    }
+
+    ul,
+    ol,
+    dl {
+        break-before: avoid;
+    }
+
+    a[href^="http"]::after {
+        content: " <" attr(href) "> ";
+    }
+}

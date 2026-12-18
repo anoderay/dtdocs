@@ -57,8 +57,6 @@ outputs:
     - JSON
 module:
   mounts:
-    - source: ./themes//hugo-darktable-docs-theme/assets/node_modules/fork-awesome/fonts
-      target: static/fonts
     - source: static/darktable.svg
       target: assets/images/darktable.svg
 params:

@@ -1,0 +1,32 @@
+{{- /* Section page: breadcrumbs, title, table of contents and the list of its pages. */ -}}
+{{ define "main" }}
+
+{{ partial "breadcrumbs.html" . }}
+
+<section>
+
+    <h1 class="dt-content__title">{{ .Title }}</h1>
+
+    {{ partial "toc-inline.html" . }}
+
+    <ul>
+        {{ range .Data.Pages -}}
+        <li>
+            <a href="{{ .RelPermalink }}">
+		<span>
+		    {{ .Title }}
+		</span>
+		{{ if not .Date.IsZero }}
+		<time>
+                    {{- .Date.Format (.Site.Params.dateform | default "Jan 02, 2006") -}}
+		</time>
+		{{end}}
+	    </a>
+        </li>
+        {{- end }}
+    </ul>
+</section>
+
+{{ partial "prev-next.html" . }}
+
+{{ end }}
