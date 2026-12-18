@@ -19,9 +19,11 @@
     --gray-500: #9a9a9a;
     --gray-600: #6e6e6e;
     --gray-700: #4a4a4a;
-    --gray-750: #383838;
     --gray-800: #2b2b2b;
     --gray-900: #1e1e1e;
+
+    /* the one tinted dark: the header's blue-grey slate */
+    --slate: #343a40;
 
     /* the six colors of the darktable logo, in spectral order; also listed in
        layouts/_partials/section-colors.html, which colors the top-level sections */
@@ -58,7 +60,7 @@
     --color-code-border: var(--gray-450);
 
     /* header */
-    --color-header-bg: var(--gray-750);
+    --color-header-bg: var(--slate);
     --color-header-text: var(--gray-200);
     --color-header-text-hover: var(--white);
     --color-header-divider: var(--gray-600);  /* line between title and version */
