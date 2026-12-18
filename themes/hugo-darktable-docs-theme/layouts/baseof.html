@@ -18,7 +18,7 @@
         {{- /* dims the page while the chapters are open on a small screen */ -}}
         <div class="dt-backdrop" data-menu-backdrop></div>
         <div class="dt-layout">
-            <nav class="dt-nav" id="dt-chapters" data-nav data-menu aria-label="{{ i18n "chapters" | default "Chapters" }}">
+            <nav class="dt-nav" id="dt-chapters" data-nav data-menu aria-label="{{ i18n "chapters" }}">
                 <div class="dt-nav__tree">
                     {{ partial "nav.html" . }}
                 </div>
@@ -29,16 +29,13 @@
             </nav>
             <main class="dt-content" id="dt-main" tabindex="-1" data-menu-behind>
                 <div class="dt-content__inner">
-                    {{ block "main" .}}
-                    <!-- This is where the page content renders -->
-                    {{ end }}
+                    {{ block "main" . }}{{ end }}
                 </div>
             </main>
-            <aside class="dt-toc" data-menu-behind>
+            {{- /* a column, not a landmark: the table of contents in it is a <nav> of its own */}}
+            <div class="dt-toc" data-menu-behind>
                 {{ if not .IsHome }}{{ partial "toc-aside.html" . }}{{ end }}
-            </aside>
+            </div>
         </div>
-        <!-- {{ partial "page-footer.html" . }} -->
-
     </body>
 </html>

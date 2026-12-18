@@ -26,8 +26,8 @@
    between the rows carry less weight, so the rows read as the content */
 .dt-table th {
     padding: 0.5rem 0.75rem;
-    border-top: var(--border-thick) solid var(--color-table-rule-strong);
-    border-bottom: var(--border-thick) solid var(--color-table-rule-strong);
+    border-top: var(--border-thick) solid var(--color-table-rule);
+    border-bottom: var(--border-thick) solid var(--color-table-rule);
     vertical-align: bottom;
     font-weight: 600;
 }
@@ -45,5 +45,5 @@
 
 /* the table ends with the same 2px line as the header band */
 .dt-table tbody tr:last-child td {
-    border-bottom: var(--border-thick) solid var(--color-table-rule-strong);
+    border-bottom: var(--border-thick) solid var(--color-table-rule);
 }

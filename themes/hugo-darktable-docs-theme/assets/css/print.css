@@ -1,5 +1,5 @@
 /* Printing: only the content, links followed by their address, no page breaks inside blocks.
-   Not the screen layout; !important is allowed here (and only here). */
+   Not the screen layout. Imported last, so these rules win over the screen rules. */
 
 @media print {
     @page {
@@ -8,7 +8,7 @@
 
     body {
         background-color: var(--white);
-        color: black;
+        color: var(--gray-900);
     }
 
     .dt-content {
@@ -26,13 +26,7 @@
     .dt-toc,
     .dt-toc-inline,
     .dt-page-meta {
-        display: none !important;
-    }
-
-    pre,
-    code {
-        padding: 0.625rem;
-        border-radius: 0.625rem;
+        display: none;
     }
 
     /* the whole table, not just the part that fit on screen */

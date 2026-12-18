@@ -145,10 +145,7 @@ function select(position) {
     const items = results.querySelectorAll('a');
     if (!items.length) return;
     selected = (position + items.length) % items.length;
-    items.forEach((item, i) => {
-        item.classList.toggle('is-selected', i === selected);
-        item.setAttribute('aria-selected', String(i === selected));
-    });
+    items.forEach((item, i) => item.setAttribute('aria-selected', String(i === selected)));
     input.setAttribute('aria-activedescendant', items[selected].id);
     items[selected].scrollIntoView({ block: 'nearest' });
 }

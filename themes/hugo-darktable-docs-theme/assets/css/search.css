@@ -112,7 +112,7 @@
     }
 
     /* chosen with the arrow keys */
-    &.is-selected {
+    &[aria-selected="true"] {
         background-color: var(--color-result-selected-bg);
     }
 }

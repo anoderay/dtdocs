@@ -60,9 +60,9 @@
 
 /* Nested levels hang on a vertical line. Below a top-level section the line
    has the section's color and sits exactly below the center of its color
-   label: link padding (0.6rem) + half a label (0.3rem) - half the line. */
+   label: link padding (0.6rem) + half a label - half the line. */
 .dt-nav__tree ul ul {
-    margin-left: calc(0.9rem - var(--border-thick) / 2);
+    margin-left: calc(0.6rem + (var(--dot-size) - var(--border-thick)) / 2);
     padding-left: 0.5rem;
     border-left: var(--border-thick) solid var(--color-nav-section, var(--color-nav-line));
 }
@@ -109,8 +109,8 @@
 .dt-nav__dot {
     display: inline-block;
     flex: none;
-    width: 0.6rem;
-    height: 0.6rem;
+    width: var(--dot-size);
+    height: var(--dot-size);
     margin-right: 0.6rem;
     border-radius: 50%;
     background-color: var(--color-nav-section, var(--color-nav-dot));

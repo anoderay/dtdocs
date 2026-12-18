@@ -5,7 +5,7 @@
          and Firefox anchored the text selection started by a mousedown on
          empty header space to it, autoscrolling the page up while the
          button was held. Inside the header it is always in view. */}}
-  <a class="dt-skip-link visually-hidden-focusable" href="#dt-main">{{ i18n "skip-to-content" | default "Skip to content" }}</a>
+  <a class="dt-skip-link visually-hidden-focusable" href="#dt-main">{{ i18n "skip-to-content" }}</a>
   <div class="dt-header__inner">
     <a class="dt-header__brand" href="{{ relURL .Site.BaseURL }}" rel="home" title="{{ .Site.Title }}">
       {{ with resources.Get "images/darktable.svg" }}
@@ -34,23 +34,23 @@
           data-search-input
           type="search"
           role="combobox"
-          placeholder="{{ i18n "search" | default "Search" }}"
+          placeholder="{{ i18n "search" }}"
           autocomplete="off"
-          aria-label="{{ i18n "search" | default "Search" }}"
+          aria-label="{{ i18n "search" }}"
           aria-autocomplete="list"
           aria-controls="dt-search-results"
           aria-expanded="false"
         />
         <kbd class="dt-search__hint" aria-hidden="true" data-search-hint>Ctrl K</kbd>
         {{- /* results open right below the search field */ -}}
-        <div id="dt-search-results" class="dt-search__results" role="listbox" data-search-results hidden aria-label="{{ i18n "search-results-label" | default "Search results" }}"></div>
+        <div id="dt-search-results" class="dt-search__results" role="listbox" data-search-results hidden aria-label="{{ i18n "search-results-label" }}"></div>
         {{- /* announces the number of results; %d is replaced by the count */}}
         <div
           class="visually-hidden"
           data-search-status
           role="status"
-          data-results="{{ i18n "search-results-count" | default "%d results" }}"
-          data-no-results="{{ i18n "search-no-results" | default "No results" }}"
+          data-results="{{ i18n "search-results-count" }}"
+          data-no-results="{{ i18n "search-no-results" }}"
         ></div>
       </form>
     </div>
@@ -62,7 +62,7 @@
       data-menu-button
       aria-controls="dt-chapters"
       aria-expanded="false"
-      aria-label="{{ i18n "chapters" | default "Chapters" }}"
+      aria-label="{{ i18n "chapters" }}"
     >
       {{ partial "icon.html" "list" }}
     </button>

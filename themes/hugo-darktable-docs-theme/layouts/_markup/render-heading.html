@@ -2,7 +2,7 @@
        highest markdown level used on the page becomes h2, the levels below
        it follow in order. Fenced code (``` or ~~~) is ignored, so
        "# comment" lines in code blocks do not count as headings. */ -}}
-{{- $min := .Page.Scratch.Get "dt-heading-min" -}}
+{{- $min := .Page.Store.Get "dt-heading-min" -}}
 {{- if not $min -}}
   {{- $min = 6 -}}
   {{- $raw := replaceRE "(?s)```.*?```|~~~.*?~~~" "" .Page.RawContent -}}
@@ -10,7 +10,11 @@
     {{- $min = math.Min $min (len (strings.TrimRight " \t" .)) -}}
   {{- end -}}
   {{- $min = int $min -}}
-  {{- .Page.Scratch.Set "dt-heading-min" $min -}}
+  {{- .Page.Store.Set "dt-heading-min" $min -}}
 {{- end -}}
 {{- $level := int (math.Max 2 (math.Min 6 (add (sub .Level $min) 2))) -}}
-<h{{ $level }} id="{{ .Anchor | safeURL }}">{{ .Text | safeHTML }}<a class="dt-anchor" href="#{{ .Anchor | safeURL }}" aria-label="{{ i18n "link-to-section" | default "Link to this section" }}">#</a></h{{ $level }}>
+{{- /* the manual uses three heading levels below the page title (h2 to h4) */ -}}
+{{- if gt $level 4 -}}
+  {{- warnf "%s: the heading %q is nested too deep (h%d); use at most three levels below the page title" .Page.RelPermalink .PlainText $level -}}
+{{- end -}}
+<h{{ $level }} id="{{ .Anchor | safeURL }}">{{ .Text | safeHTML }}<a class="dt-anchor" href="#{{ .Anchor | safeURL }}" aria-label="{{ i18n "link-to-section" }}">#</a></h{{ $level }}>

@@ -1,7 +1,6 @@
 {{- /* The <head> meta tags: charset, title, description, viewport and the RSS link. */ -}}
 <meta charset="utf-8">
-<meta http-equiv="x-ua-compatible" content="ie=edge">
-<title>{{ block "title" . }}{{ .Site.Title }}{{ if .Title }} - {{ .Title }}{{ end }}{{ end }}</title>
+<title>{{ .Site.Title }}{{ with .Title }} - {{ . }}{{ end }}</title>
 {{- /* description: front matter, else the beginning of the page text (without the
        collapsed "technical information" box), else the home page's text */ -}}
 {{- $description := .Description -}}
@@ -15,13 +14,6 @@
 {{- $description = replaceRE `\s+` " " $description | strings.TrimSpace | truncate 160 }}
 <meta name="description" content="{{ $description }}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<!-- <link rel="manifest" href="site.webmanifest"> -->
-<!-- <link rel="apple-touch-icon" href="icon.png"> -->
-<!-- Place favicon.ico in the root directory -->
-
-
-<!-- RSS feed -->
 {{ with .OutputFormats.Get "rss" -}}
 <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink | safeURL }}" title="{{ $.Site.Title }}">
 {{ end -}}

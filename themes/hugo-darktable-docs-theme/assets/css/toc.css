@@ -82,7 +82,7 @@
 
 /* the section currently in view: a bead on the line, in the color of the
    section, like the current page in the chapters */
-.dt-toc a.is-current {
+.dt-toc a[aria-current="location"] {
     color: var(--color-toc-text-active);
     font-weight: 600;
 
@@ -103,7 +103,6 @@
 .dt-toc-inline {
     margin: 0 0 1.5rem;
     padding: 0 0.875rem;
-    border: var(--border-thin) solid var(--color-toc-inline-border);
     border-radius: var(--radius);
     background-color: var(--color-toc-inline-bg);
     font-size: 0.9375rem;

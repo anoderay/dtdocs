@@ -2,7 +2,7 @@
 {{- $toc := .TableOfContents -}}
 {{- if ge (len (findRE "<li" $toc)) 2 }}
 <details class="dt-toc-inline">
-    <summary>{{ i18n "table-of-contents" | default "Table of Contents" }}</summary>
-    {{ $toc | replaceRE `id="TableOfContents"` (printf `aria-label="%s"` (htmlEscape (i18n "table-of-contents" | default "Table of Contents"))) | safeHTML }}
+    <summary>{{ i18n "table-of-contents" }}</summary>
+    {{ $toc | replaceRE `id="TableOfContents"` (printf `aria-label="%s"` (htmlEscape (i18n "table-of-contents"))) | safeHTML }}
 </details>
 {{- end }}

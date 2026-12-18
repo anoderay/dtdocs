@@ -17,8 +17,8 @@
     &::before {
         content: "";
         display: inline-block;
-        width: 0.6rem;
-        height: 0.6rem;
+        width: var(--dot-size);
+        height: var(--dot-size);
         margin-right: 0.5rem;
         border-radius: 50%;
         background-color: var(--color-section);
@@ -44,12 +44,13 @@
     font-weight: 600;
 }
 
-section,
-article {
+/* :where() scopes the text rules below to the content column without raising
+   their specificity, so component rules (.technical-info …) still win */
+:where(.dt-content) :is(section, article) {
     margin: 0 0 2.5rem;
 }
 
-h1.dt-content__title {
+.dt-content__title {
     margin-top: 0;
     margin-bottom: 1.5rem;
     font-size: 2.5rem;
@@ -60,18 +61,9 @@ h1.dt-content__title {
     margin-top: 0;
 }
 
-/* markdown "####" and deeper: not allowed in the manual */
-.dt-content :is(h5, h6) {
-    color: var(--color-error);
-
-    &::before {
-        content: "We only allow H1, H2, or H3 headings in body content.";
-    }
-}
-
-article ul li,
-article ul li p,
-dd p {
+:where(.dt-content) article ul li,
+:where(.dt-content) article ul li p,
+:where(.dt-content) dd p {
     margin-top: 0.7rem;
     margin-bottom: 0.7rem;
 }
@@ -108,12 +100,7 @@ dd p {
     }
 }
 
-/* images (render-image.html turns "foo.png#w50" into class="w50") */
-img {
-    display: block;
-    max-width: 100%;
-}
-
+/* image widths (render-image.html turns "foo.png#w50" into class="w50") */
 .w25 { width: 24%; }
 .w33 { width: 33%; }
 .w50 { width: 48%; }
@@ -134,7 +121,7 @@ img {
 /* The title line of the collapsible boxes in the content: the "technical
    information" boxes below and the table of contents below the page title
    (toc.css). A plus sign at the end turns into a minus while it is open. */
-:is(details.technical-info, .dt-toc-inline) > summary {
+:is(.technical-info, .dt-toc-inline) > summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -155,14 +142,13 @@ img {
     }
 }
 
-:is(details.technical-info, .dt-toc-inline)[open] > summary::after {
+:is(.technical-info, .dt-toc-inline)[open] > summary::after {
     content: "\2212"; /* minus sign */
 }
 
 /* "Technical information" on module pages (Hugo's details shortcode) */
-details.technical-info {
+.technical-info {
     margin: 1.25rem 0;
-    border: var(--border-thin) solid var(--color-details-border);
     border-radius: var(--radius);
     background-color: var(--color-details-bg);
     font-size: 0.9375rem;
@@ -192,7 +178,7 @@ details.technical-info {
 }
 
 /* list of translations of a page */
-h2.dt-translations__title {
+.dt-translations__title {
     margin-top: 2em;
     padding-top: 1em;
     border-top: var(--border-thin) solid var(--color-rule);

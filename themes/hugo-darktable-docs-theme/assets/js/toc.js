@@ -27,7 +27,8 @@ function markCurrentSection(toc) {
             current = entries[entries.length - 1];
         }
         for (const entry of entries) {
-            entry.link.classList.toggle('is-current', entry === current);
+            if (entry === current) entry.link.setAttribute('aria-current', 'location');
+            else entry.link.removeAttribute('aria-current');
         }
     }
 

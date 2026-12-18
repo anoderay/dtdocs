@@ -8,7 +8,6 @@
 }
 
 html {
-    font-size: 100%;
     -webkit-text-size-adjust: 100%;
     /* keeps jump targets and focused elements clear of the sticky header */
     scroll-padding-top: calc(var(--header-height) + 1rem);
@@ -25,8 +24,6 @@ body {
     background-color: var(--color-panel-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 400;
     line-height: var(--line-height);
     -webkit-tap-highlight-color: transparent;
 }
@@ -115,6 +112,12 @@ strong {
 
 small {
     font-size: 0.889em;
+}
+
+/* images in the text are blocks; .icon and .inline (content.css) put them back into the line */
+img {
+    display: block;
+    max-width: 100%;
 }
 
 img,

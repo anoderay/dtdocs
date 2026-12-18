@@ -6,13 +6,17 @@
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// Let the list of subpages grow from or shrink to zero height
-// (as long as --duration in tokens.css).
+// --duration in tokens.css, in milliseconds
+function duration() {
+    return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--duration')) * 1000;
+}
+
+// Let the list of subpages grow from or shrink to zero height.
 function slide(list, from, to) {
     if (reduceMotion.matches) return Promise.resolve();
     const animation = list.animate(
         { height: [from, to], overflow: ['hidden', 'hidden'] },
-        { duration: 200, easing: 'ease' },
+        { duration: duration(), easing: 'ease' },
     );
     return animation.finished;
 }

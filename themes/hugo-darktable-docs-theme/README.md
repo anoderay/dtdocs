@@ -2,7 +2,7 @@
 
 The theme of darktable's documentation website.
 
-Needs  Hugo (0.158 or newer). Hugo bundles the
+Needs Hugo 0.158 or newer (`hugo.toml`). Hugo bundles the
 plain CSS in `assets/css/` with `css.Build` (entry point `main.css`, design values
 in `tokens.css`) and the JavaScript in `assets/js/` with `js.Build` (entry point
 `main.js`, one module per feature).
@@ -11,13 +11,24 @@ in `tokens.css`) and the JavaScript in `assets/js/` with `js.Build` (entry point
 
 - Theme components: `dt-component`, their parts `dt-component__part`, variants
   `dt-component--variant` (e.g. `dt-switcher`, `dt-switcher__menu`, `dt-switcher--up`).
-- States: `is-state` (`is-open`, `is-current`, `is-menu-open`). Where an ARIA attribute
-  already says it (`aria-expanded`, `aria-current`), the CSS styles that attribute.
+- States: `is-state` (`is-open`, `is-in-trail`, `is-menu-open`). Where an ARIA attribute
+  already says it (`aria-expanded`, `aria-current`, `aria-selected`), the CSS styles that
+  attribute instead.
 - Without a prefix: classes set by the content (`w50`, `icon`, `inline` from image
   paths, `technical-info` from the details shortcode) and the helpers `visually-hidden`
   and `visually-hidden-focusable`.
 - JavaScript finds elements by `data-` attributes only, never by these classes.
 - IDs: `dt-…` in kebab-case. Custom properties: see `tokens.css` (`--color-…`, `--z-…`, …).
+
+## Site configuration the theme expects
+
+- `markup.highlight.noClasses: false`: highlighted code gets CSS classes, which
+  `assets/css/syntax.css` colors (Hugo takes this setting from the site, not from the theme).
+
+## Texts
+
+The theme's texts are in `i18n/`. `en.yaml` holds every one of them; Hugo uses it
+for any text a language has not translated yet, so the templates have no fallbacks of their own.
 
 ## Third-party files
 

@@ -1,22 +1,23 @@
 {{- /* Open Graph meta tags for link previews. */ -}}
 <meta property="og:url" content="{{ .Permalink }}">
 
-{{- with or site.Title site.Params.title | plainify }}
+{{- with site.Title | plainify }}
 <meta property="og:site_name" content="{{ . }}">
 {{- end }}
 
-{{- with or .Title site.Title site.Params.title | plainify }}
+{{- with or .Title site.Title | plainify }}
 <meta property="og:title" content="{{ . }}">
 {{- end }}
 
-{{- with or .Description .Summary site.Params.description | plainify | htmlUnescape }}
+{{- with or .Description .Summary | plainify | htmlUnescape }}
 <meta property="og:description" content="{{ trim . "\n\r\t " }}">
 {{- end }}
 
-<meta property="og:image" content="{{ .Site.BaseURL }}/darktable.svg">
+{{- with resources.Get "images/darktable.svg" }}
+<meta property="og:image" content="{{ .Permalink }}">
+{{- end }}
 
-
-{{- with or .Params.locale site.Language.Locale }}
+{{- with site.Language.Locale }}
 <meta property="og:locale" content="{{ replace . `-` `_` }}">
 {{- end }}
 
